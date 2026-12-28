@@ -28,6 +28,8 @@ You can read the code of step 2: it is in `program.source`.
 
 ## Versions that belong together
 
+[Which parts you need](https://github.com/SoakLab/tt-wind/blob/p100-p150/docs/which.md) shows how all the Windows ports fit together.
+
 | Part | Version | Needs |
 |---|---|---|
 | Card | Blackhole p150a, firmware 19.18 | |
