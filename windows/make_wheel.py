@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: (c) 2026 Luxlith
+# SPDX-FileCopyrightText: (c) 2026 SoakLab
 #
 # SPDX-License-Identifier: Apache-2.0
 """Packs tt_forge and the two programs of tt-mlir that it runs into a wheel.
@@ -17,7 +17,7 @@ METADATA = f"""Metadata-Version: 2.1
 Name: tt-forge-windows
 Version: {VERSION}
 Summary: Runs PyTorch, JAX and ONNX models on Tenstorrent cards on Windows
-Home-page: https://github.com/luxlith/tt-forge
+Home-page: https://github.com/SoakLab/tt-forge
 License: Apache-2.0
 Requires-Python: >=3.11
 Requires-Dist: ttnn==0.81.0.dev20261017+windows2

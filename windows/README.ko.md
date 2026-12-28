@@ -1,7 +1,7 @@
 # 윈도우용 TT-Forge
 
 TT-Forge는 PyTorch, JAX, ONNX로 만든 모델을 고쳐 쓰지 않고 Tenstorrent 카드에서 돌려 줍니다. 이 폴더는 **윈도우 11과
-[tt-wind](https://github.com/luxlith/tt-wind) 드라이버**에서 그렇게 하는 프로그램입니다.
+[tt-wind](https://github.com/SoakLab/tt-wind) 드라이버**에서 그렇게 하는 프로그램입니다.
 개인이 만든 것이고 Tenstorrent가 만들거나 지원하지 않습니다. [English](README.md)
 
 - [리눅스와 다른 점](#리눅스와-다른-점)
@@ -21,8 +21,8 @@ TT-Forge는 PyTorch, JAX, ONNX로 만든 모델을 고쳐 쓰지 않고 Tenstorr
 | 단계 | 맡는 프로그램 |
 |---|---|
 | 1. 모델을 StableHLO(모델을 적는 공통 글 형식)로 바꾸기 | PyTorch와 ONNX는 `torch-mlir`, JAX는 스스로 |
-| 2. StableHLO를 TT-NN을 부르는 파이썬 코드로 바꾸기 | [tt-mlir](https://github.com/luxlith/tt-mlir/tree/windows)의 `ttmlir-opt.exe`와 `ttmlir-translate.exe`. 리눅스와 같은 컴파일러 |
-| 3. 그 코드 돌리기 | 윈도우용 [ttnn](https://github.com/luxlith/tt-metal/tree/p150-windows/windows) |
+| 2. StableHLO를 TT-NN을 부르는 파이썬 코드로 바꾸기 | [tt-mlir](https://github.com/SoakLab/tt-mlir/tree/windows)의 `ttmlir-opt.exe`와 `ttmlir-translate.exe`. 리눅스와 같은 컴파일러 |
+| 3. 그 코드 돌리기 | 윈도우용 [ttnn](https://github.com/SoakLab/tt-metal/tree/p150-windows/windows) |
 
 2단계에서 나온 코드는 `program.source`에서 읽어 볼 수 있습니다.
 
@@ -31,15 +31,15 @@ TT-Forge는 PyTorch, JAX, ONNX로 만든 모델을 고쳐 쓰지 않고 Tenstorr
 | 부분 | 버전 | 필요한 것 |
 |---|---|---|
 | 카드 | Blackhole p150a, 펌웨어 19.18 | |
-| 드라이버 [tt-wind](https://github.com/luxlith/tt-wind) | 100.4.8.0 | 윈도우 11 |
-| [ttnn과 ttnn-sfpi](https://github.com/luxlith/tt-metal/releases) | 0.81.0.dev20261017+windows2, 7.88.0+windows1 | tt-wind |
+| 드라이버 [tt-wind](https://github.com/SoakLab/tt-wind) | 100.4.8.0 | 윈도우 11 |
+| [ttnn과 ttnn-sfpi](https://github.com/SoakLab/tt-metal/releases) | 0.81.0.dev20261017+windows2, 7.88.0+windows1 | tt-wind |
 | **tt-forge-windows** (tt-mlir 0.0.4231의 두 프로그램이 들어 있음) | **0.1.0+windows1** | ttnn, PyTorch, torch-mlir 20261101 |
 | 파이썬 | 3.13, 64비트 | |
 
 ## 설치
 
-1. [tt-wind](https://github.com/luxlith/tt-wind)의 설치 프로그램으로 드라이버를 깝니다. `ttwind-info status`에 카드가 보여야 합니다.
-2. `ttnn`과 `ttnn-sfpi`의 설치 파일(wheel)은 [tt-metal 이식판의 배포 페이지](https://github.com/luxlith/tt-metal/releases)에서,
+1. [tt-wind](https://github.com/SoakLab/tt-wind)의 설치 프로그램으로 드라이버를 깝니다. `ttwind-info status`에 카드가 보여야 합니다.
+2. `ttnn`과 `ttnn-sfpi`의 설치 파일(wheel)은 [tt-metal 이식판의 배포 페이지](https://github.com/SoakLab/tt-metal/releases)에서,
    `tt-forge-windows`의 설치 파일은 [이 저장소의 배포 페이지](../../../releases)에서 받습니다.
 3. 설치 파일을 둔 폴더에서:
 
@@ -107,11 +107,11 @@ run = tt_forge.compile(model, (x.to(torch.bfloat16),), options={"enable-ttnn-dec
 
 ## 직접 빌드하기
 
-먼저 [tt-mlir 이식판의 안내](https://github.com/luxlith/tt-mlir/blob/windows/windows/README.ko.md)대로 `ttmlir-opt`와 `ttmlir-translate`를
+먼저 [tt-mlir 이식판의 안내](https://github.com/SoakLab/tt-mlir/blob/windows/windows/README.ko.md)대로 `ttmlir-opt`와 `ttmlir-translate`를
 만듭니다. 그다음:
 
 ```bat
-git clone -b windows https://github.com/luxlith/tt-forge.git C:\tf\src
+git clone -b windows https://github.com/SoakLab/tt-forge.git C:\tf\src
 py -3.13 C:\tf\src\windows\make_wheel.py <tt-mlir 폴더> <그 빌드 폴더> <그 도구 폴더> C:\tf\wheels
 ```
 
@@ -149,6 +149,11 @@ pytest test_card.py       :: 카드의 답을 PC의 답과 견줍니다.
 - JAX 모델 안에서 만드는 난수. 반복문이 있어야 합니다.
 - 아주 넓은 필터를 쓰는 1차원 합성곱. 예를 들어 wav2vec2의 폭 128짜리 필터는 코어 하나의 메모리보다 커서 TT-NN이 오류를 내고 멈춥니다.
 - `int8`이나 `int16`의 범위를 벗어난 수를 그 형식으로 바꿀 때, 한 바퀴 돌아 작은 수가 되지 않습니다.
+
+## 묻거나 알리기
+
+이 저장소의 [이슈](https://github.com/SoakLab/tt-forge/issues)에 한국어나 영어로 남겨 주세요. Tenstorrent는 이 윈도우판을 지원하지 않습니다. 실행한 명령, 오류 글 전체,
+윈도우와 드라이버와 꾸러미의 버전을 함께 적어 주시면 도움이 됩니다.
 
 ## 라이선스
 

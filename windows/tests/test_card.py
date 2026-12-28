@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: (c) 2026 Luxlith
+# SPDX-FileCopyrightText: (c) 2026 SoakLab
 # SPDX-License-Identifier: Apache-2.0
 """The card gives the same answers as the PC, for small models of PyTorch, JAX and ONNX. Needs a card."""
 import numpy as np

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: (c) 2026 Luxlith
+# SPDX-FileCopyrightText: (c) 2026 SoakLab
 #
 # SPDX-License-Identifier: Apache-2.0
 """Runs models of PyTorch, JAX and ONNX on a Tenstorrent card, without rewriting them for TT-NN.

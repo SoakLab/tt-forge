@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: (c) 2026 Luxlith
+# SPDX-FileCopyrightText: (c) 2026 SoakLab
 #
 # SPDX-License-Identifier: Apache-2.0
 """Turns models of PyTorch, JAX and ONNX into StableHLO text, the common form that tt-mlir reads.

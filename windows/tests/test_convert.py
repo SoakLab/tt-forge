@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: (c) 2026 Luxlith
+# SPDX-FileCopyrightText: (c) 2026 SoakLab
 # SPDX-License-Identifier: Apache-2.0
 """Models become TT-NN code in which GELU, LayerNorm and attention are still whole. Needs no card."""
 import re

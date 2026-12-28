@@ -1,7 +1,7 @@
 # TT-Forge on Windows
 
 TT-Forge runs models written in PyTorch, JAX or ONNX on Tenstorrent cards without rewriting them. This folder is a front end for
-**Windows 11 with the [tt-wind](https://github.com/luxlith/tt-wind) driver**.
+**Windows 11 with the [tt-wind](https://github.com/SoakLab/tt-wind) driver**.
 A community project, not made or supported by Tenstorrent. [한국어](README.ko.md)
 
 - [How it differs from Linux](#how-it-differs-from-linux)
@@ -21,8 +21,8 @@ Linux only (`torch-xla`, a runtime built with Clang). On Windows all three take 
 | Step | Done by |
 |---|---|
 | 1. Model to StableHLO, a common text form for models | `torch-mlir` for PyTorch and ONNX, JAX itself |
-| 2. StableHLO to Python code that calls TT-NN | `ttmlir-opt.exe` and `ttmlir-translate.exe` of [tt-mlir](https://github.com/luxlith/tt-mlir/tree/windows), the same compiler as on Linux |
-| 3. Running that code | [ttnn](https://github.com/luxlith/tt-metal/tree/p150-windows/windows) for Windows |
+| 2. StableHLO to Python code that calls TT-NN | `ttmlir-opt.exe` and `ttmlir-translate.exe` of [tt-mlir](https://github.com/SoakLab/tt-mlir/tree/windows), the same compiler as on Linux |
+| 3. Running that code | [ttnn](https://github.com/SoakLab/tt-metal/tree/p150-windows/windows) for Windows |
 
 You can read the code of step 2: it is in `program.source`.
 
@@ -31,15 +31,15 @@ You can read the code of step 2: it is in `program.source`.
 | Part | Version | Needs |
 |---|---|---|
 | Card | Blackhole p150a, firmware 19.18 | |
-| [tt-wind](https://github.com/luxlith/tt-wind), the driver | 100.4.8.0 | Windows 11 |
-| [ttnn and ttnn-sfpi](https://github.com/luxlith/tt-metal/releases) | 0.81.0.dev20261017+windows2, 7.88.0+windows1 | tt-wind |
+| [tt-wind](https://github.com/SoakLab/tt-wind), the driver | 100.4.8.0 | Windows 11 |
+| [ttnn and ttnn-sfpi](https://github.com/SoakLab/tt-metal/releases) | 0.81.0.dev20261017+windows2, 7.88.0+windows1 | tt-wind |
 | **tt-forge-windows** (holds the two programs of tt-mlir 0.0.4231) | **0.1.0+windows1** | ttnn, PyTorch, torch-mlir 20261101 |
 | Python | 3.13, 64 bit | |
 
 ## Install
 
-1. Install the driver with the setup program of [tt-wind](https://github.com/luxlith/tt-wind). `ttwind-info status` must show the card.
-2. Get the wheels of `ttnn` and `ttnn-sfpi` from the [releases of the tt-metal port](https://github.com/luxlith/tt-metal/releases)
+1. Install the driver with the setup program of [tt-wind](https://github.com/SoakLab/tt-wind). `ttwind-info status` must show the card.
+2. Get the wheels of `ttnn` and `ttnn-sfpi` from the [releases of the tt-metal port](https://github.com/SoakLab/tt-metal/releases)
    and the wheel of `tt-forge-windows` from the [releases here](../../../releases).
 3. In the folder with the wheels:
 
@@ -107,11 +107,11 @@ run = tt_forge.compile(model, (x.to(torch.bfloat16),), options={"enable-ttnn-dec
 
 ## Build
 
-First build `ttmlir-opt` and `ttmlir-translate` as the [guide of the tt-mlir port](https://github.com/luxlith/tt-mlir/tree/windows/windows)
+First build `ttmlir-opt` and `ttmlir-translate` as the [guide of the tt-mlir port](https://github.com/SoakLab/tt-mlir/tree/windows/windows)
 says. Then:
 
 ```bat
-git clone -b windows https://github.com/luxlith/tt-forge.git C:\tf\src
+git clone -b windows https://github.com/SoakLab/tt-forge.git C:\tf\src
 py -3.13 C:\tf\src\windows\make_wheel.py <tt-mlir folder> <its build folder> <its toolchain folder> C:\tf\wheels
 ```
 
@@ -152,6 +152,11 @@ Not tested: p100, p300, the 800 models of tt-forge-models.
 - One-dimensional convolutions with very wide filters, such as the 128 wide one of wav2vec2: they need more memory than a core has. TT-NN
   stops with an error.
 - Whole numbers outside the range of `int8` or `int16` do not wrap around when they are converted to these types.
+
+## Questions and problems
+
+Please [open an issue](https://github.com/SoakLab/tt-forge/issues) in this repository, in English or Korean. Tenstorrent does not support this port. It helps to give
+the command, the whole error text and the versions of Windows, of the driver and of the packages.
 
 ## Licences
 
